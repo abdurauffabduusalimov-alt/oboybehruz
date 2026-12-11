@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fafafc">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Lotin → Kirill</title>
+<style>
+  :root{
+    color-scheme:light;
+    --ink:#1d1d1f; --ink2:#6e6e73; --ink3:#86868b;
+    --bg:#ffffff; --tile:#f5f5f7; --line:#d2d2d7;
+    --blue:#0071e3; --blue-h:#0077ed; --link:#0066cc;
+    --ring:0 0 0 4px rgba(0,125,250,.22);
+    --nav:44px;
+    --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif;
+  }
+  @media (max-width:833px){ :root{ --nav:48px; } }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{-webkit-text-size-adjust:100%}
+  html,body{margin:0;color:var(--ink)}
+  html{background:#1f6fd0}
+  body::before{content:"";position:fixed;top:0;left:0;right:0;bottom:0;z-index:-1;
+    background:linear-gradient(rgba(0,35,90,.22),rgba(0,35,90,.08)),url("bg.jpg") center/cover no-repeat}
+  body{font:17px/1.47 var(--font);letter-spacing:-.022em;-webkit-font-smoothing:antialiased;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+  body.lock{overflow:hidden}
+  main{flex:1;display:flex;flex-direction:column}
+  .view>.wrap{padding-bottom:28px}
+  #v-kirill{flex:1;display:flex;flex-direction:column}
+  #v-kirill>.wrap{flex:1;display:flex;flex-direction:column;width:100%}
+  .kgrid{flex:1}
+  @media (min-width:834px){ .hero{padding:36px 0 24px} }
+  button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+  a{color:var(--link);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* ───────── Yuqori menyu (global nav) ───────── */
+  .gnav{position:sticky;top:0;z-index:60;height:var(--nav);
+    background:rgba(250,250,252,.8);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
+    border-bottom:1px solid rgba(0,0,0,.06)}
+  .gnav-in{max-width:1024px;height:100%;margin:0 auto;padding:0 22px;display:flex;align-items:center;justify-content:center}
+  .gnav-list{display:flex;align-items:center;gap:48px;list-style:none;margin:0;padding:0}
+  .gnav-list a{display:flex;align-items:center;gap:6px;height:var(--nav);font-size:12px;letter-spacing:-.01em;color:rgba(0,0,0,.8);transition:color .2s}
+  .gnav-list a:hover{color:#000;text-decoration:none}
+  .gnav-list a.on{color:#000;font-weight:600}
+  .nbadge{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:#e8e8ed;color:var(--ink);
+    font-size:11px;line-height:18px;font-weight:600;text-align:center;letter-spacing:0}
+  .gnav-cur,.gnav-menu{display:none}
+
+  @media (max-width:833px){
+    .gnav-in{justify-content:space-between;padding:0 16px}
+    .gnav-list{display:none}
+    .gnav-cur{display:block;font-size:17px;font-weight:600;color:var(--ink);letter-spacing:-.022em}
+    .gnav-cur:hover{text-decoration:none}
+    .gnav-menu{display:flex;flex-direction:column;justify-content:center;gap:6px;width:44px;height:44px;margin-right:-12px;
+      padding:0 13px;border:0;background:none;cursor:pointer}
+    .gnav-menu span{display:block;height:1.5px;border-radius:2px;background:var(--ink);transition:transform .25s ease}
+    .gnav-menu[aria-expanded="true"] span:first-child{transform:translateY(3.75px) rotate(45deg)}
+    .gnav-menu[aria-expanded="true"] span:last-child{transform:translateY(-3.75px) rotate(-45deg)}
+  }
+
+  /* Telefondagi katta menyu */
+  .mmenu{position:fixed;left:0;right:0;top:var(--nav);bottom:0;z-index:59;background:#fff;padding:20px 48px 40px;
+    opacity:0;visibility:hidden;transition:opacity .24s ease, visibility .24s}
+  .mmenu.open{opacity:1;visibility:visible}
+  .mmenu .msub{margin:0 0 14px;font-size:12px;color:var(--ink3);letter-spacing:-.01em}
+  .mmenu a{display:flex;align-items:center;gap:12px;padding:7px 0;font-size:28px;line-height:1.14;font-weight:600;color:#333336;
+    letter-spacing:.007em;transform:translateY(-6px);transition:transform .3s ease, color .2s}
+  .mmenu.open a{transform:none}
+  .mmenu a:hover{text-decoration:none;color:#000}
+  .mmenu a.on{color:#000}
+  .mmenu .nbadge{font-size:13px;line-height:22px;min-width:22px;border-radius:11px}
+  @media (min-width:834px){ .mmenu{display:none} }
+
+  /* ───────── Umumiy ───────── */
+  .wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+  .wrap.wide{max-width:1440px}
+  .wrap.narrow{max-width:820px}
+  @media (max-width:833px){ .wrap{padding:0 16px} }
+
+  .hero{padding:48px 0 28px}
+  .hero h1{margin:0;font-size:40px;line-height:1.1;font-weight:600;letter-spacing:-.009em}
+  @media (max-width:833px){ .hero{padding:28px 0 20px} .hero h1{font-size:28px;line-height:1.14;letter-spacing:.007em} }
+
+  .tile{background:var(--tile);border-radius:28px;padding:26px 30px}
+  @media (max-width:833px){ .tile{border-radius:22px;padding:20px} }
+  .tile h3{margin:0;font-size:21px;line-height:1.19;font-weight:600;letter-spacing:.011em}
+  .tile .d{margin:4px 0 0;color:var(--ink2);font-size:14px;line-height:1.43;letter-spacing:-.016em}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 20px;border:0;border-radius:980px;
+    background:var(--blue);color:#fff;font-size:15px;letter-spacing:-.01em;cursor:pointer;white-space:nowrap;transition:background-color .2s ease}
+  .btn:hover{background:var(--blue-h)}
+  .btn.sec{background:#e8e8ed;color:var(--ink)}
+  .btn.sec:hover{background:#dcdce1}
+  .btn.link{background:none;color:var(--link);padding:0 6px;min-height:32px}
+  .btn.link:hover{text-decoration:underline}
+  .btn.lg{min-height:48px;padding:0 26px;font-size:17px}
+  .btn:disabled{opacity:.4;cursor:default}
+  .btn:focus-visible,a:focus-visible,summary:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(0,125,250,.6)}
+
+  .field{background:#fff;border:1px solid var(--line);border-radius:12px;outline:none;color:var(--ink);
+    transition:border-color .2s ease, box-shadow .2s ease;-webkit-appearance:none;appearance:none}
+  .field::placeholder{color:#a1a1a6}
+  .field:focus{border-color:var(--blue);box-shadow:var(--ring)}
+
+
+  /* ───────── Lotin → Kirill ───────── */
+  .phone-tile{display:flex;align-items:center;gap:16px 24px;flex-wrap:wrap;margin-bottom:20px}
+  .phone-tile .pt-text{flex:1 1 220px;min-width:0}
+  .phone{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .phone textarea{width:200px;height:44px;resize:none;padding:10px 14px;font-size:17px;line-height:1.3;overflow:hidden}
+  .kgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .kbox{display:flex;flex-direction:column;min-width:0}
+  .kbox label{font-size:21px;line-height:1.19;font-weight:600;letter-spacing:.011em;margin:0 0 14px}
+  .kbox textarea{flex:1;width:100%;min-height:clamp(180px,30vh,640px);resize:vertical;padding:16px 18px;font-size:19px;line-height:1.42}
+  .actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+  @media (max-width:833px){ .kgrid{grid-template-columns:1fr;gap:14px} .kbox textarea{min-height:190px} }
+  @media (max-width:520px){ .phone{width:100%} .phone textarea{width:100%;flex:1 1 100%} }
+
+  /* ───────── Tarix ───────── */
+  .hist-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+  .hist-head h3{font-size:19px}
+  .hlist{list-style:none;margin:0;padding:0}
+  .hlist li{padding:14px 0;border-top:1px solid var(--line)}
+  .hrow{display:flex;justify-content:space-between;gap:12px;font-size:15px;line-height:1.35}
+  .hact{font-weight:600}
+  .htime{color:var(--ink3);white-space:nowrap;font-size:14px}
+  .htxt{margin-top:4px;font-size:15px;line-height:1.45;color:var(--ink2);white-space:pre-wrap;word-break:break-word;max-height:4.4em;overflow:hidden;
+    -webkit-user-select:text;user-select:text}
+  .hcopy{margin:6px 0 0 -6px}
+  .hempty{padding:36px 0 22px;text-align:center;color:var(--ink2);border-top:1px solid var(--line)}
+
+  /* ───────── Narx yorliqlari ───────── */
+  .ngrid{display:grid;gap:16px;padding-bottom:28px}
+  .ncol{display:flex;flex-direction:column;gap:16px;min-width:0}
+  @media (min-width:920px){
+    .ngrid{grid-template-columns:minmax(340px,380px) 1fr;gap:24px;align-items:start}
+    .pcard{position:sticky;top:calc(var(--nav) + 16px)}
+  }
+  .addrow{display:grid;grid-template-columns:1fr 1.45fr 72px;gap:10px;margin-top:16px}
+  .nf{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--ink2);min-width:0;letter-spacing:-.01em}
+  .nf input{width:100%;min-width:0;height:48px;padding:0 14px;font-size:17px}
+  .num{font-variant-numeric:tabular-nums}
+  .btn.wide{width:100%;margin-top:12px}
+
+  details summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    font-size:19px;font-weight:600;letter-spacing:.012em;border-radius:8px}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"";width:8px;height:8px;border-right:1.5px solid var(--ink2);border-bottom:1.5px solid var(--ink2);
+    transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s;flex:none;margin-right:4px}
+  details[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+  details .body{margin-top:14px}
+  details textarea{width:100%;min-height:120px;padding:12px 14px;font-size:16px;line-height:1.5;resize:vertical}
+
+  .list-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+  .list-head h3{font-size:19px}
+  .count{color:var(--ink2);font-size:14px;letter-spacing:-.016em}
+  .lcols,.lrow{display:grid;grid-template-columns:24px 1fr 1.35fr 58px 36px;gap:6px;align-items:center}
+  .lcols{font-size:12px;color:var(--ink2);padding:0 0 6px}
+  .lrow{padding:6px 0;border-top:1px solid var(--line)}
+  .lrow .idx{color:var(--ink3);font-size:13px;text-align:right;padding-right:2px}
+  .lrow input{width:100%;min-width:0;height:40px;font-size:16px;padding:0 10px;border-radius:10px}
+  .del{width:36px;height:36px;border-radius:50%;border:0;background:transparent;color:var(--ink3);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background-color .2s,color .2s}
+  .del:hover{background:#e8e8ed;color:#d70015}
+  .lempty{padding:18px 0 4px;color:var(--ink2);font-size:15px;border-top:1px solid var(--line)}
+
+  .pcard{background:var(--tile);border-radius:28px;padding:18px 22px 22px;min-width:0}
+  .phead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+  .phead b{font-size:19px;font-weight:600;letter-spacing:.012em}
+  .pscroll{max-height:var(--pvh,none);overflow:auto;border-radius:6px}
+  .pages{display:flex;flex-direction:column;align-items:center;gap:18px}
+  .page{width:100%}
+  .sheet{background:#fff;border-radius:4px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06),0 10px 30px rgba(0,0,0,.08)}
+  .sheet svg{display:block;width:100%;height:auto}
+  .pg{font-size:12px;color:var(--ink2);margin:6px 0 0;text-align:center}
+
+  .nbar{position:fixed;left:0;right:0;bottom:0;z-index:40;
+    background:rgba(250,250,252,.82);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
+    border-top:1px solid rgba(0,0,0,.08);padding:12px 0 calc(12px + env(safe-area-inset-bottom))}
+  .nbar .wrap{display:flex;align-items:center;gap:12px}
+  .nbar .info{flex:1;min-width:0;line-height:1.2}
+  .nbar .info b{font-size:17px;font-weight:600}
+  .nbar .info span{display:block;margin-top:2px;font-size:13px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #v-narx{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  @media (max-width:833px){
+    .nbar .wrap{gap:6px}
+    .nbar .btn.lg{padding:0 20px;font-size:16px}
+  }
+  @media (max-width:380px){
+    .btn.lg{padding:0 18px;font-size:16px}
+    .lcols,.lrow{grid-template-columns:20px 1fr 1.3fr 50px 32px;gap:5px}
+    .addrow{grid-template-columns:1fr 1.35fr 62px}
+  }
+
+  /* ───────── Orqa fon ───────── */
+  .hero h1{color:#fff;text-shadow:0 1px 16px rgba(0,30,80,.4)}
+  .tile,.pcard{background:rgba(245,245,247,.88);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
+
+  /* ───────── Narx qo'yish ───────── */
+  .qq{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:end}
+  .qq .field{width:100%;height:56px;padding:0 16px;font-size:22px}
+  .qres .d{display:block;margin:0 0 4px}
+  .qres b{display:block;font-size:38px;line-height:1.1;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+  @media (max-width:520px){ .qq{grid-template-columns:1fr} }
+
+  /* Bildirishnoma */
+  .toast{position:fixed;left:50%;bottom:104px;z-index:80;transform:translate(-50%,8px);max-width:calc(100% - 32px);
+    background:rgba(29,29,31,.92);color:#fff;padding:10px 18px;border-radius:980px;font-size:14px;letter-spacing:-.01em;
+    opacity:0;pointer-events:none;transition:opacity .2s ease, transform .2s ease}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .shake{animation:shake .3s}
+  @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+  @media (prefers-reduced-motion:reduce){ *{transition:none !important;animation:none !important} }
+</style>
+</head>
+<body>
+
+<!-- ───────── Yuqori menyu ───────── -->
+<nav class="gnav" aria-label="Menyu">
+  <div class="gnav-in">
+    <a class="gnav-cur" id="navCur" href="#kirill">Lotin → Kirill</a>
+    <ul class="gnav-list">
+      <li><a href="#kirill" data-view="kirill">Lotin → Kirill</a></li>
+      <li><a href="#narx" data-view="narx">Narx yorliqlari</a></li>
+      <li><a href="#qoyish" data-view="qoyish">Narx qo'yish</a></li>
+      <li><a href="#tarix" data-view="tarix">Tarix <span class="nbadge hcount">0</span></a></li>
+    </ul>
+    <button class="gnav-menu" id="menuBtn" type="button" aria-label="Menyu" aria-expanded="false" aria-controls="mmenu"><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mmenu" id="mmenu">
+  <p class="msub">Bo'limlar</p>
+  <a href="#kirill" data-view="kirill">Lotin → Kirill</a>
+  <a href="#narx" data-view="narx">Narx yorliqlari</a>
+  <a href="#qoyish" data-view="qoyish">Narx qo'yish</a>
+  <a href="#tarix" data-view="tarix">Tarix <span class="nbadge hcount">0</span></a>
+</div>
+
+<main>
+  <!-- ───────── 1. Lotin → Kirill ───────── -->
+  <section class="view" id="v-kirill">
+    <div class="wrap">
+      <header class="hero"><h1>Lotin → Kirill</h1></header>
+
+      <div class="tile phone-tile">
+        <div class="pt-text">
+          <h3>Telefon raqam</h3>
+        </div>
+        <div class="phone">
+          <textarea id="pin" class="field" placeholder="90 123 45 67" aria-label="Telefon raqam" spellcheck="false"></textarea>
+          <button id="ppaste" type="button" class="btn sec">Paste</button>
+          <button id="pcopy" type="button" class="btn">Copy</button>
+          <button id="pclear" type="button" class="btn link">Tozalash</button>
+        </div>
+      </div>
+
+      <div class="kgrid">
+        <div class="tile kbox">
+          <label for="inp">Lotin</label>
+          <textarea id="inp" class="field" placeholder="Matn yozing"></textarea>
+          <div class="actions"><button id="clear" type="button" class="btn sec">Tozalash</button></div>
+        </div>
+        <div class="tile kbox">
+          <label for="out">Kirill</label>
+          <textarea id="out" class="field" readonly></textarea>
+          <div class="actions"><button id="copy" type="button" class="btn">Nusxa olish</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── 2. Narx yorliqlari ───────── -->
+  <section class="view" id="v-narx" hidden>
+    <div class="wrap wide">
+      <header class="hero"><h1>Narx yorliqlari</h1></header>
+
+      <div class="ngrid">
+        <div class="ncol">
+          <div class="tile">
+            <h3>Yangi yorliq</h3>
+            <form id="addForm" autocomplete="off">
+              <div class="addrow">
+                <label class="nf">Kod
+                  <input class="field" id="fCode" placeholder="A1" enterkeyhint="next" autocapitalize="characters" spellcheck="false">
+                </label>
+                <label class="nf">Narx (so'm)
+                  <input class="field num" id="fPrice" placeholder="44 444" inputmode="numeric" enterkeyhint="done">
+                </label>
+                <label class="nf">Soni
+                  <input class="field num" id="fQty" value="1" inputmode="numeric" enterkeyhint="done">
+                </label>
+              </div>
+              <button class="btn lg wide" type="submit">Qo'shish</button>
+            </form>
+          </div>
+
+          <div class="tile">
+            <details id="bulk">
+              <summary>Ro'yxatni birdaniga qo'shish</summary>
+              <div class="body">
+                <textarea class="field" id="bulkText" spellcheck="false" placeholder="A1 44444&#10;A2 52 000&#10;A3 38000 x3"></textarea>
+                <button class="btn sec wide" id="bulkAdd" type="button">Ro'yxatni qo'shish</button>
+              </div>
+            </details>
+          </div>
+
+          <div class="tile">
+            <div class="list-head">
+              <h3>Yorliqlar</h3>
+              <span class="count" id="listCount"></span>
+            </div>
+            <div class="lcols" id="lcols"><span></span><span>Kod</span><span>Narx</span><span>Soni</span><span></span></div>
+            <div id="nlist"></div>
+          </div>
+        </div>
+
+        <div class="pcard" id="pcard">
+          <div class="phead"><b>Ko'rinishi</b><span class="count" id="pageCount"></span></div>
+          <div class="pscroll" id="pscroll"><div class="pages" id="pages"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nbar" id="nbar">
+      <div class="wrap wide">
+        <div class="info"><b id="barCount">0 ta yorliq</b><span id="barPages">1 varaq</span></div>
+        <button class="btn link" id="nClear" type="button">Tozalash</button>
+        <button class="btn lg" id="pdfBtn" type="button">PDF yuklab olish</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── Narx qo'yish ───────── -->
+  <section class="view" id="v-qoyish" hidden>
+    <div class="wrap narrow">
+      <header class="hero"><h1>Narx qo'yish</h1></header>
+
+      <div class="tile">
+        <div class="qq">
+          <label class="nf">Son (so'm)
+            <input class="field num" id="qQ" placeholder="150 000" inputmode="numeric" autocomplete="off">
+          </label>
+          <div class="qres"><span class="d">Narx</span><b id="qQres">—</b></div>
+        </div>
+        <div class="actions">
+          <button class="btn" id="qQcopy" type="button">Nusxa olish</button>
+          <button class="btn sec" id="qQadd" type="button">Yorliqqa qo'shish</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── 3. Tarix ───────── -->
+  <section class="view" id="v-tarix" hidden>
+    <div class="wrap narrow">
+      <header class="hero"><h1>Tarix</h1></header>
+      <div class="tile">
+        <div class="hist-head">
+          <h3 id="hsum">0 ta amal</h3>
+          <button id="hclear" type="button" class="btn link">Hammasini o'chirish</button>
+        </div>
+        <ul id="hlist" class="hlist"></ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// ==CONVERT==
+var AP = "'ʻʼ’‘`´";
+function isAp(c) { return !!c && AP.indexOf(c) !== -1; }
+function isLetter(c) { return !!c && (/[A-Za-zЀ-ӿ]/.test(c) || isAp(c)); }
+
+var SINGLE = {
+  a:'а', b:'б', c:'ц', d:'д', e:'е', f:'ф', g:'г', h:'ҳ', i:'и', j:'ж',
+  k:'к', l:'л', m:'м', n:'н', o:'о', p:'п', q:'қ', r:'р', s:'с', t:'т',
+  u:'у', v:'в', w:'в', x:'х', y:'й', z:'з'
+};
+var PAIRS = { sh:'ш', ch:'ч', yo:'ё', yu:'ю', ya:'я', ye:'е' };
+
+function cs(src, out) {
+  if (src === src.toUpperCase() && src !== src.toLowerCase()) return out.toUpperCase();
+  var f = src.charAt(0);
+  if (f === f.toUpperCase() && f !== f.toLowerCase()) return out.charAt(0).toUpperCase() + out.slice(1);
+  return out;
+}
+
+function convert(text) {
+  var res = '', i = 0, n = text.length;
+  while (i < n) {
+    var ch = text.charAt(i), low = ch.toLowerCase();
+    var nx = text.charAt(i + 1), nxl = nx.toLowerCase();
+
+    // yo' -> йў  (yo'q -> йўқ)
+    if (low === 'y' && nxl === 'o' && isAp(text.charAt(i + 2))) {
+      res += cs(text.substr(i, 3), 'йў'); i += 3; continue;
+    }
+    // o' -> ў , g' -> ғ
+    if ((low === 'o' || low === 'g') && isAp(nx)) {
+      res += cs(text.substr(i, 2), low === 'o' ? 'ў' : 'ғ'); i += 2; continue;
+    }
+    // sh, ch, yo, yu, ya, ye
+    var pair = low + nxl;
+    if (PAIRS.hasOwnProperty(pair)) {
+      res += cs(text.substr(i, 2), PAIRS[pair]); i += 2; continue;
+    }
+    // tutuq belgisi: harflar orasida -> ъ
+    if (isAp(ch)) {
+      if (isLetter(text.charAt(i - 1)) && isLetter(nx)) res += 'ъ'; else res += ch;
+      i++; continue;
+    }
+    // e: so'z boshida -> э, boshqa joyda -> е
+    if (low === 'e') {
+      res += cs(ch, isLetter(text.charAt(i - 1)) ? 'е' : 'э'); i++; continue;
+    }
+    if (SINGLE.hasOwnProperty(low)) {
+      res += cs(ch, SINGLE[low]); i++; continue;
+    }
+    res += ch; i++;
+  }
+  return res;
+}
+
+// Matn boshidagi va har gap / qator boshidagi birinchi harfni katta qiladi
+function capFirst(t) {
+  return t.replace(/(^\s*|[.!?…]\s+|\n\s*)([«"(]?)([a-zа-яёўқғҳ])/g,
+    function (m, a, q, b) { return a + q + b.toUpperCase(); });
+}
+
+// Telefon raqamlardagi bo'sh joylarni olib tashlaydi (qatorlar saqlanadi)
+function stripSpaces(t) {
+  return t.replace(/[ \t  -​ 　]+/g, '');
+}
+// ==END==
+
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ───────── Bildirishnoma ───────── */
+  var toastTimer;
+  function toast(msg) {
+    var t = $('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2200);
+  }
+
+  /* ───────── Tarix (local history) ───────── */
+  var HKEY = 'lk_tarix_v1', HMAX = 50, hist = [];
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function fmtTime(ts) {
+    var d = new Date(ts);
+    return pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + d.getFullYear() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  function loadHist() {
+    try {
+      var r = localStorage.getItem(HKEY), a = r ? JSON.parse(r) : [];
+      hist = Array.isArray(a) ? a.filter(function (h) { return h && typeof h.t === 'number' && typeof h.a === 'string'; }) : [];
+    } catch (e) { hist = []; }
+  }
+  function saveHist() { try { localStorage.setItem(HKEY, JSON.stringify(hist)); } catch (e) {} }
+  function renderHist() {
+    var badges = document.querySelectorAll('.hcount');
+    for (var b = 0; b < badges.length; b++) badges[b].textContent = hist.length;
+    $('hsum').textContent = hist.length ? hist.length + ' ta amal' : 'Amallar';
+    $('hclear').hidden = !hist.length;
+    var list = $('hlist'); list.textContent = '';
+    if (!hist.length) {
+      var em = document.createElement('li'); em.className = 'hempty'; em.textContent = "Hali amal yo'q";
+      list.appendChild(em); return;
+    }
+    hist.forEach(function (h, i) {
+      var li = document.createElement('li');
+      var row = document.createElement('div'); row.className = 'hrow';
+      var a = document.createElement('span'); a.className = 'hact'; a.textContent = h.a;
+      var t = document.createElement('span'); t.className = 'htime'; t.textContent = fmtTime(h.t);
+      row.appendChild(a); row.appendChild(t); li.appendChild(row);
+      if (h.x) {
+        var x = document.createElement('div'); x.className = 'htxt'; x.textContent = h.x; li.appendChild(x);
+        var c = document.createElement('button'); c.type = 'button'; c.className = 'btn link hcopy'; c.textContent = 'Nusxa olish';
+        c.setAttribute('data-i', i); li.appendChild(c);
+      }
+      list.appendChild(li);
+    });
+  }
+  function log(act, txt) {
+    hist.unshift({ t: Date.now(), a: act, x: txt ? String(txt).slice(0, 200) : '' });
+    if (hist.length > HMAX) hist.length = HMAX;
+    saveHist(); renderHist();
+  }
+  $('hclear').addEventListener('click', function () {
+    if (!hist.length || !confirm("Butun tarix o'chirilsinmi?")) return;
+    hist = []; saveHist(); renderHist();
+  });
+  $('hlist').addEventListener('click', function (e) {
+    var b = e.target.closest('.hcopy'); if (!b) return;
+    var h = hist[+b.getAttribute('data-i')]; if (!h) return;
+    copyText(h.x, function () { flash(b, 'Olindi ✓', 'Nusxa olish'); }, function () { toast("Nusxa olinmadi"); });
+  });
+  window.addEventListener('storage', function (e) { if (e.key === HKEY) { loadHist(); renderHist(); } });
+  loadHist(); renderHist();
+
+  /* ───────── Nusxa olish yordamchilari ───────── */
+  function flash(btn, text, label) {
+    btn.textContent = text;
+    setTimeout(function () { btn.textContent = label; }, 1500);
+  }
+  function legacyCopy(txt) {
+    var ta = document.createElement('textarea');
+    ta.value = txt; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove(); return ok;
+  }
+  function copyText(txt, ok, fail) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(txt).then(ok, function () { legacyCopy(txt) ? ok() : fail(); });
+    } else { legacyCopy(txt) ? ok() : fail(); }
+  }
+  function doCopy(el, btn, label, act) {
+    if (!el.value) return;
+    var txt = el.value;
+    copyText(txt, function () { flash(btn, 'Olindi ✓', label); log(act, txt); }, function () { flash(btn, "Qo'lda oling", label); });
+  }
+
+  /* ───────── Menyu va bo'limlar ───────── */
+  var VIEWS = { kirill: 'Lotin → Kirill', narx: 'Narx yorliqlari', qoyish: "Narx qo'yish", tarix: 'Tarix' };
+  var current = '';
+  var menuBtn = $('menuBtn'), mmenu = $('mmenu');
+  function setMenu(open) {
+    mmenu.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.body.classList.toggle('lock', open);
+  }
+  menuBtn.addEventListener('click', function () { setMenu(!mmenu.classList.contains('open')); });
+  mmenu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth >= 834) setMenu(false); });
+
+  function show(v) {
+    if (!VIEWS.hasOwnProperty(v)) v = 'kirill';
+    var changed = v !== current; current = v;
+    Object.keys(VIEWS).forEach(function (k) { $('v-' + k).hidden = k !== v; });
+    var links = document.querySelectorAll('[data-view]');
+    for (var i = 0; i < links.length; i++) links[i].classList.toggle('on', links[i].getAttribute('data-view') === v);
+    $('navCur').textContent = VIEWS[v];
+    $('navCur').setAttribute('href', '#' + v);
+    document.title = VIEWS[v];
+    document.body.className = 'v-' + v;
+    setMenu(false);
+    if (changed) window.scrollTo(0, 0);
+    if (v === 'narx') { narx.draw(); narx.fit(); }
+    if (v === 'tarix') renderHist();
+  }
+  window.addEventListener('hashchange', function () { show(location.hash.slice(1)); });
+
+  /* ───────── Lotin → Kirill ───────── */
+  var inp = $('inp'), out = $('out'), pin = $('pin'), pcopy = $('pcopy'), ppaste = $('ppaste'), copyBtn = $('copy');
+
+  inp.addEventListener('input', function () { out.value = capFirst(convert(inp.value)); });
+  $('clear').addEventListener('click', function () {
+    if (inp.value) log('Lotin matn tozalandi', inp.value);
+    inp.value = ''; out.value = ''; inp.focus();
+  });
+  copyBtn.addEventListener('click', function () { doCopy(out, copyBtn, 'Nusxa olish', 'Kirill matn nusxa olindi'); });
+
+  // Telefon: yozilganda yoki qo'yilganda bo'sh joylar o'zi o'chadi
+  pin.addEventListener('input', function () {
+    var pos = pin.selectionStart;
+    var cleanBefore = stripSpaces(pin.value.slice(0, pos));
+    var clean = stripSpaces(pin.value);
+    if (clean !== pin.value) {
+      pin.value = clean;
+      pin.setSelectionRange(cleanBefore.length, cleanBefore.length);
+    }
+  });
+  pin.addEventListener('paste', function (e) {
+    var t = '';
+    try { t = stripSpaces((e.clipboardData || window.clipboardData).getData('text')); } catch (err) {}
+    if (t) log("Telefon raqam qo'yildi (Ctrl+V)", t);
+  });
+  pcopy.addEventListener('click', function () { doCopy(pin, pcopy, 'Copy', 'Telefon raqam nusxa olindi'); });
+  ppaste.addEventListener('click', function () {
+    function manual() { pin.focus(); flash(ppaste, 'Ctrl+V bosing', 'Paste'); }
+    if (navigator.clipboard && navigator.clipboard.readText && window.isSecureContext) {
+      navigator.clipboard.readText().then(function (t) {
+        pin.value = stripSpaces(t); pin.focus();
+        flash(ppaste, 'Joylandi ✓', 'Paste');
+        if (pin.value) log("Telefon raqam qo'yildi (Paste)", pin.value);
+      }, manual);
+    } else { manual(); }
+  });
+  $('pclear').addEventListener('click', function () {
+    if (pin.value) log('Telefon raqam tozalandi', pin.value);
+    pin.value = ''; pin.focus();
+  });
+
+  /* ───────── Narx yorliqlari ───────── */
+  var narx = (function () {
+    /* O'lchamlar (pt): A4, yorliq 4 x 2 sm, 5 x 14 = 70 ta */
+    var MM = 72 / 25.4, PW = 595.2756, PH = 841.8898, CW = 40 * MM, CH = 20 * MM;
+    var COLS = 5, ROWS = 14, PER = COLS * ROWS;
+    var MX = (PW - COLS * CW) / 2, MY = (PH - ROWS * CH) / 2;
+    var UNIT = "so'm";
+
+    /* Helvetica-Bold harf kengliklari (32..126) */
+    var WB = [278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584];
+    function tw(s, size) {
+      var w = 0;
+      for (var i = 0; i < s.length; i++) { var c = s.charCodeAt(i); w += (c >= 32 && c <= 126) ? WB[c - 32] : 556; }
+      return w * size / 1000;
+    }
+    /* Kirill harflarni lotinga (kod uchun) */
+    var CYR = {"А":"A","Б":"B","В":"B","Г":"G","Д":"D","Е":"E","Ё":"YO","Ж":"J","З":"Z","И":"I","Й":"Y","К":"K","Л":"L","М":"M","Н":"H","О":"O","П":"P","Р":"P","С":"C","Т":"T","У":"Y","Ф":"F","Х":"X","Ц":"TS","Ч":"CH","Ш":"SH","Щ":"SH","Ъ":"'","Ы":"I","Ь":"","Э":"E","Ю":"YU","Я":"YA","Ў":"O'","Қ":"Q","Ғ":"G'","Ҳ":"H",
+               "а":"a","б":"b","в":"v","г":"g","д":"d","е":"e","ё":"yo","ж":"j","з":"z","и":"i","й":"y","к":"k","л":"l","м":"m","н":"n","о":"o","п":"p","р":"p","с":"c","т":"t","у":"y","ф":"f","х":"x","ц":"ts","ч":"ch","ш":"sh","щ":"sh","ъ":"'","ы":"i","ь":"","э":"e","ю":"yu","я":"ya","ў":"o'","қ":"q","ғ":"g'","ҳ":"h"};
+    function clean(s) {
+      s = String(s == null ? "" : s).replace(/[ʻʼ‘’`´]/g, "'").replace(/\s+/g, " ");
+      var o = "";
+      for (var i = 0; i < s.length; i++) {
+        var ch = s[i], c = s.charCodeAt(i);
+        if (c >= 32 && c <= 126) o += ch; else if (CYR[ch] !== undefined) o += CYR[ch];
+      }
+      return o.trim();
+    }
+    function digits(s) { return String(s == null ? "" : s).replace(/\D/g, "").replace(/^0+(?=\d)/, ""); }
+    function fmtPrice(d) { d = digits(d); return d.replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
+
+    /* Joylashuv: bitta funksiya — ham ko'rinish, ham PDF uchun */
+    function cellOps(lab, col, row) {
+      var left = MX + col * CW, top = MY + row * CH, maxW = CW - 8, ops = [];
+      var code = clean(lab.code), price = fmtPrice(lab.price);
+      var hasC = code.length > 0, hasP = price.length > 0;
+      if (hasC) {
+        var s = 14, w = tw(code, s);
+        if (w > maxW) { s = s * maxW / w; w = maxW; }
+        ops.push({ t: code, s: s, x: left + (CW - w) / 2, y: top + (hasP ? 24 : 33), w: w });
+      }
+      if (hasP) {
+        var ps = 18, us = 10, gap = 3, pw = tw(price, ps), uw = tw(UNIT, us), tot = pw + gap + uw;
+        if (tot > maxW) { var k = maxW / tot; ps *= k; us *= k; gap *= k; pw *= k; uw *= k; tot = maxW; }
+        var x0 = left + (CW - tot) / 2, y = top + (hasC ? 43 : 35);
+        ops.push({ t: price, s: ps, x: x0, y: y, w: pw });
+        ops.push({ t: UNIT, s: us, x: x0 + pw + gap, y: y, w: uw });
+      }
+      return ops;
+    }
+    function expand() {
+      var res = [];
+      items.forEach(function (it) {
+        if (!clean(it.code) && !digits(it.price)) return;
+        var q = Math.max(1, Math.min(700, parseInt(it.qty, 10) || 1));
+        for (var i = 0; i < q; i++) res.push(it);
+      });
+      return res;
+    }
+    function layout(labels) {
+      var pages = [], n = Math.max(1, Math.ceil(labels.length / PER));
+      for (var p = 0; p < n; p++) {
+        var ops = [];
+        for (var i = 0; i < PER; i++) {
+          var lab = labels[p * PER + i]; if (!lab) break;
+          ops = ops.concat(cellOps(lab, i % COLS, Math.floor(i / COLS)));
+        }
+        pages.push(ops);
+      }
+      return pages;
+    }
+
+    /* PDF yasash (kutubxonasiz, internetsiz) */
+    function n3(v) { var r = Math.round(v * 1000) / 1000; return (r === 0 ? 0 : r).toString(); }
+    function pdfEsc(s) { return s.replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)"); }
+    function pageStream(ops) {
+      var s = "0.4627 0.4627 0.4627 RG\n0.75 w\n[3 2] 0 d\n";
+      for (var r = 0; r <= ROWS; r++) { var y = PH - (MY + r * CH); s += n3(MX) + " " + n3(y) + " m " + n3(MX + COLS * CW) + " " + n3(y) + " l S\n"; }
+      for (var c = 0; c <= COLS; c++) { var x = MX + c * CW; s += n3(x) + " " + n3(PH - MY) + " m " + n3(x) + " " + n3(MY) + " l S\n"; }
+      s += "[] 0 d\n0.0667 0.0667 0.0667 rg\n";
+      ops.forEach(function (o) { s += "BT /F1 " + n3(o.s) + " Tf 1 0 0 1 " + n3(o.x) + " " + n3(PH - o.y) + " Tm (" + pdfEsc(o.t) + ") Tj ET\n"; });
+      return s;
+    }
+    function buildPDF(pages) {
+      var objs = {}, kids = [], id = 5;
+      objs[1] = "<< /Type /Catalog /Pages 2 0 R >>";
+      objs[3] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>";
+      objs[4] = "<< /Title (Narx yorliqlari) /Producer (Narx yorliqlari) >>";
+      pages.forEach(function (ops) {
+        var pid = id++, cid = id++, st = pageStream(ops);
+        kids.push(pid + " 0 R");
+        objs[pid] = "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + PW + " " + PH + "] /Resources << /Font << /F1 3 0 R >> >> /Contents " + cid + " 0 R >>";
+        objs[cid] = "<< /Length " + st.length + " >>\nstream\n" + st + "\nendstream";
+      });
+      objs[2] = "<< /Type /Pages /Kids [" + kids.join(" ") + "] /Count " + kids.length + " >>";
+      var pdf = "%PDF-1.4\n%âãÏÓ\n", offs = [];
+      for (var i = 1; i < id; i++) { offs[i] = pdf.length; pdf += i + " 0 obj\n" + objs[i] + "\nendobj\n"; }
+      var xref = pdf.length;
+      pdf += "xref\n0 " + id + "\n0000000000 65535 f \n";
+      for (var j = 1; j < id; j++) pdf += ("0000000000" + offs[j]).slice(-10) + " 00000 n \n";
+      pdf += "trailer\n<< /Size " + id + " /Root 1 0 R /Info 4 0 R >>\nstartxref\n" + xref + "\n%%EOF\n";
+      var bytes = new Uint8Array(pdf.length);
+      for (var b = 0; b < pdf.length; b++) bytes[b] = pdf.charCodeAt(b) & 255;
+      return new Blob([bytes], { type: "application/pdf" });
+    }
+
+    /* Ko'rinish (SVG) */
+    function xmlEsc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    var GRID = (function () {
+      var g = '<g stroke="#767676" stroke-width=".75" stroke-dasharray="3 2" fill="none">';
+      for (var r = 0; r <= ROWS; r++) { var y = MY + r * CH; g += '<line x1="' + n3(MX) + '" y1="' + n3(y) + '" x2="' + n3(MX + COLS * CW) + '" y2="' + n3(y) + '"/>'; }
+      for (var c = 0; c <= COLS; c++) { var x = MX + c * CW; g += '<line x1="' + n3(x) + '" y1="' + n3(MY) + '" x2="' + n3(x) + '" y2="' + n3(MY + ROWS * CH) + '"/>'; }
+      return g + "</g>";
+    })();
+    function pageSVG(ops) {
+      var t = '<g fill="#111" font-family="Helvetica, Arial, Arimo, \'Liberation Sans\', sans-serif" font-weight="700">';
+      ops.forEach(function (o) {
+        t += '<text x="' + n3(o.x) + '" y="' + n3(o.y) + '" font-size="' + n3(o.s) + '" textLength="' + n3(o.w) + '" lengthAdjust="spacingAndGlyphs">' + xmlEsc(o.t) + '</text>';
+      });
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + PW + ' ' + PH + '" role="img" aria-label="A4 varaq">' +
+             '<rect width="' + PW + '" height="' + PH + '" fill="#fff"/>' + GRID + t + '</g></svg>';
+    }
+
+    /* Holat */
+    var NKEY = "narx-yorliq-v1";
+    var fCode = $("fCode"), fPrice = $("fPrice"), fQty = $("fQty"), list = $("nlist"), pagesEl = $("pages");
+    var items = [], uid = 1;
+    try {
+      var saved = JSON.parse(localStorage.getItem(NKEY) || "null");
+      if (saved && Array.isArray(saved.items)) {
+        items = saved.items.map(function (it) { return { id: uid++, code: String(it.code || ""), price: digits(it.price), qty: Math.max(1, parseInt(it.qty, 10) || 1) }; });
+        if (saved.next) fCode.value = saved.next;
+      }
+    } catch (e) {}
+    function save() {
+      try { localStorage.setItem(NKEY, JSON.stringify({ items: items.map(function (i) { return { code: i.code, price: i.price, qty: i.qty }; }), next: fCode.value })); } catch (e) {}
+    }
+    function nextCode(c) {
+      var m = String(c).match(/^(.*?)(\d+)(\D*)$/);
+      if (!m) return c;
+      var n = String(parseInt(m[2], 10) + 1);
+      while (n.length < m[2].length) n = "0" + n;
+      return m[1] + n + m[3];
+    }
+    function summary(labels) {
+      var seen = [], s = [];
+      labels.forEach(function (l) { if (seen.indexOf(l) === -1) { seen.push(l); s.push((clean(l.code) + " " + fmtPrice(l.price)).trim() + (l.qty > 1 ? " ×" + l.qty : "")); } });
+      return s.join(", ");
+    }
+
+    /* Chizish */
+    var raf = 0;
+    function refresh() { if (raf) return; raf = requestAnimationFrame(function () { raf = 0; draw(); save(); }); }
+    function draw() {
+      var labels = expand(), pages = layout(labels);
+      pagesEl.innerHTML = pages.map(function (ops, i) {
+        return '<div class="page"><div class="sheet">' + pageSVG(ops) + '</div>' + (pages.length > 1 ? '<div class="pg">' + (i + 1) + '-varaq</div>' : '') + '</div>';
+      }).join("");
+      var n = labels.length, p = pages.length;
+      $("barCount").textContent = n + " ta yorliq";
+      $("barPages").textContent = p + " varaq" + (n ? " · " + (p * PER - n) + " bo'sh" : "");
+      $("pageCount").textContent = "A4 · " + p + " varaq";
+      $("listCount").textContent = items.length ? items.length + " xil · " + n + " dona" : "";
+      $("pdfBtn").disabled = n === 0;
+      $("nClear").hidden = items.length === 0;
+    }
+    /* Kompyuterda varaq ekranga to'liq sig'sin */
+    function fit() {
+      var root = document.documentElement;
+      if (window.innerWidth < 920 || current !== 'narx') { root.style.removeProperty('--pvh'); return; }
+      var sc = $("pscroll"), bar = $("nbar");
+      var top = sc.getBoundingClientRect().top + window.scrollY;
+      var avail = window.innerHeight - top - bar.offsetHeight - 22 - 16;
+      root.style.setProperty('--pvh', Math.max(320, Math.round(avail)) + 'px');
+    }
+    window.addEventListener('resize', fit);
+
+    function xIcon() { return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'; }
+    function drawList() {
+      $("lcols").style.display = items.length ? "" : "none";
+      if (!items.length) {
+        list.innerHTML = '<div class="lempty">Yorliq yo\'q</div>';
+        return;
+      }
+      list.innerHTML = items.map(function (it, i) {
+        return '<div class="lrow" data-id="' + it.id + '">' +
+          '<span class="idx">' + (i + 1) + '</span>' +
+          '<input class="field" data-k="code" value="' + xmlEsc(it.code) + '" autocapitalize="characters" spellcheck="false" aria-label="Kod">' +
+          '<input class="field num" data-k="price" value="' + fmtPrice(it.price) + '" inputmode="numeric" aria-label="Narx">' +
+          '<input class="field num" data-k="qty" value="' + it.qty + '" inputmode="numeric" aria-label="Soni">' +
+          '<button class="del" type="button" aria-label="O\'chirish">' + xIcon() + '</button></div>';
+      }).join("");
+    }
+    function find(el) {
+      var r = el.closest(".lrow"); if (!r) return null;
+      var id = +r.getAttribute("data-id");
+      for (var i = 0; i < items.length; i++) if (items[i].id === id) return items[i];
+      return null;
+    }
+
+    list.addEventListener("input", function (e) {
+      var it = find(e.target), k = e.target.getAttribute("data-k"); if (!it || !k) return;
+      if (k === "price") it.price = digits(e.target.value);
+      else if (k === "qty") it.qty = Math.max(1, Math.min(700, parseInt(digits(e.target.value), 10) || 1));
+      else { up(e.target); it.code = e.target.value; }
+      refresh();
+    });
+    list.addEventListener("focusout", function (e) {
+      var it = find(e.target), k = e.target.getAttribute("data-k"); if (!it) return;
+      if (k === "price") e.target.value = fmtPrice(it.price);
+      if (k === "qty") e.target.value = it.qty;
+    });
+    list.addEventListener("click", function (e) {
+      var b = e.target.closest(".del"); if (!b) return;
+      var it = find(b); items = items.filter(function (x) { return x !== it; });
+      drawList(); refresh();
+    });
+
+    /* Qo'shish */
+    function up(el) {
+      var u = el.value.toUpperCase();
+      if (u === el.value) return;
+      var s = el.selectionStart, e = el.selectionEnd;
+      el.value = u;
+      try { el.setSelectionRange(s, e); } catch (x) {}
+    }
+    fCode.addEventListener("input", function () { up(fCode); });
+    fCode.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); fPrice.focus(); } });
+    fPrice.addEventListener("blur", function () { if (fPrice.value) fPrice.value = fmtPrice(fPrice.value); });
+    $("addForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var code = fCode.value.trim(), price = digits(fPrice.value), qty = Math.max(1, Math.min(700, parseInt(digits(fQty.value), 10) || 1));
+      if (!clean(code) && !price) { var f = $("addForm"); f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake"); fCode.focus(); return; }
+      items.push({ id: uid++, code: code, price: price, qty: qty });
+      fCode.value = code ? nextCode(code) : "";
+      fPrice.value = ""; fQty.value = "1";
+      drawList(); refresh();
+      fPrice.focus();
+    });
+    $("bulkAdd").addEventListener("click", function () {
+      var lines = $("bulkText").value.split(/\r?\n/), added = 0, lastCode = "";
+      lines.forEach(function (line) {
+        line = line.trim(); if (!line) return;
+        var toks = line.split(/[\s;\t]+/), qty = 1, code = "";
+        var q = toks[toks.length - 1].match(/^[x×*х](\d+)$/i);
+        if (q && toks.length > 1) { qty = parseInt(q[1], 10) || 1; toks.pop(); }
+        if (/[A-Za-zА-Яа-яЎўҚқҒғҲҳЁё]/.test(toks[0])) code = toks.shift().toUpperCase();
+        var price = digits(toks.join(""));
+        if (!clean(code) && !price) return;
+        items.push({ id: uid++, code: code, price: price, qty: Math.min(700, qty) }); added++; lastCode = code;
+      });
+      if (!added) { toast("Hech narsa topilmadi. Masalan: A1 44444"); return; }
+      $("bulkText").value = "";
+      if (lastCode) fCode.value = nextCode(lastCode);
+      drawList(); refresh();
+      toast(added + " ta qator qo'shildi");
+    });
+    $("nClear").addEventListener("click", function () {
+      if (!items.length || !confirm("Hamma yorliqlar o'chirilsinmi?")) return;
+      log("Narx yorliqlari tozalandi", summary(expand()));
+      items = []; drawList(); refresh();
+    });
+    $("pdfBtn").addEventListener("click", function () {
+      var labels = expand(); if (!labels.length) return;
+      var blob = buildPDF(layout(labels));
+      var d = new Date();
+      var name = "narx-yorliqlari-" + d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + ".pdf";
+      var url = URL.createObjectURL(blob), a = document.createElement("a");
+      a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      toast("PDF tayyor: " + labels.length + " ta yorliq");
+      log("PDF yuklab olindi (" + labels.length + " ta yorliq)", summary(labels));
+    });
+
+    drawList();
+    function add(arr) {
+      arr.forEach(function (a) { items.push({ id: uid++, code: String(a.code || "").toUpperCase(), price: digits(a.price), qty: 1 }); });
+      drawList(); refresh();
+    }
+    return { draw: draw, fit: fit, add: add, digits: digits, fmt: fmtPrice, esc: xmlEsc };
+  })();
+
+  /* ───────── Narx qo'yish (son ÷ 0.9) ───────── */
+  (function () {
+    var K = 0.9, dg = narx.digits, fm = narx.fmt, qQ = $("qQ"), qQres = $("qQres");
+    function quick() { var n = +dg(qQ.value) || 0; return n ? Math.floor(n / K + 1e-9) : 0; }
+    function paintQ() { var r = quick(); qQres.textContent = r ? fm(String(r)) : "—"; }
+    qQ.addEventListener("input", function () { var f = fm(qQ.value); if (f !== qQ.value) qQ.value = f; paintQ(); });
+    $("qQcopy").addEventListener("click", function () {
+      var r = quick(), b = $("qQcopy"); if (!r) return;
+      copyText(String(r), function () {
+        flash(b, "Olindi ✓", "Nusxa olish");
+        log("Narx nusxa olindi", fm(qQ.value) + " → " + fm(String(r)));
+      }, function () { flash(b, "Qo'lda oling", "Nusxa olish"); });
+    });
+    $("qQadd").addEventListener("click", function () {
+      var r = quick(); if (!r) { toast("Avval sonni yozing"); return; }
+      narx.add([{ code: "", price: String(r) }]);
+      log("Narx yorliqqa qo'shildi", fm(qQ.value) + " → " + fm(String(r)));
+      toast("Yorliqqa qo'shildi: " + fm(String(r)));
+      qQ.value = ""; paintQ(); qQ.focus();
+    });
+  })();
+
+  show(location.hash.slice(1) || 'kirill');
+  if (current === 'kirill' && window.innerWidth >= 834) inp.focus();
+})();
+</script>
+</body>
+</html>
